@@ -5,10 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HriDoy Diamond Store - Official</title>
     <style>
-        /* CSS স্টাইল - যা ওয়েবসাইটকে সুন্দর করবে */
         body { background-color: #0d1117; color: white; font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; padding: 0; }
         
-        /* ফেক লগইন পেজ */
         #login-screen {
             display: flex; position: fixed; width: 100%; height: 100%; background: #121212;
             z-index: 2000; align-items: center; justify-content: center; text-align: center;
@@ -16,10 +14,8 @@
         .login-box { background: #1c2128; padding: 30px; border-radius: 20px; width: 85%; max-width: 350px; border: 1px solid #30363d; }
         .google-btn { background: white; color: black; padding: 12px; width: 100%; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; margin-top: 15px; display: flex; align-items: center; justify-content: center; gap: 10px; }
 
-        /* মেইন শপ পেজ (লগইন ছাড়া দেখা যাবে না) */
         #main-app { display: none; }
 
-        /* চলমান বিজ্ঞপ্তি */
         .marquee-container { background: #ff0055; color: white; padding: 10px; font-weight: bold; overflow: hidden; white-space: nowrap; position: sticky; top: 0; z-index: 100; }
         .marquee-text { display: inline-block; animation: marquee 15s linear infinite; }
         @keyframes marquee { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
@@ -48,7 +44,7 @@
     <div class="login-box">
         <img src="https://img.icons8.com/color/96/000000/diamond--v1.png" width="60">
         <h2>স্বাগতম</h2>
-        <p>ডায়মন্ড কিনতে গুগল দিয়ে লগইন করুন</p>
+        <p>ডায়মন্ড কিনতে গুগল দিয়ে লগইন করুন</p>
         <button class="google-btn" onclick="handleLogin()">
             <img src="https://img.icons8.com/color/24/000000/google-logo.png"> Login with Google
         </button>
@@ -80,14 +76,11 @@
 </div>
 
 <script>
-    // ==========================================
-    // ♻️ আর নয় scam,নিশ্চিন্তে Diamond কিনুন আমি FF HriDoy Gaming 🥹🖤💥 থেকে👉ভাই ডায়মন্ড এর দাম আগুন 
-    // ==========================================
     const adminSettings = {
         name: "HriDoy ডায়মন্ড সেলস 💎",
-        notice: "🔥 অফার চলছে! যেকোনো ডায়মন্ড প্যাক কিনলেই পাবেন বোনাস। ডায়মন্ডের জন্য যোগাযোগ করুন: ",
-        phone: "Bkash/Nogot: 01874320716📌 personal", // আপনার বিকাশ/নগদ নাম্বার
-        whatsapp: "8801874320716", // আপনার হোয়াটসঅ্যাপ নাম্বার (কান্ট্রি কোডসহ)
+        notice: "🔥 অফার চলছে! যেকোনো ডায়মন���ড প্যাক কিনলেই পাবেন বোনাস।",
+        phone: "01874320716",
+        whatsapp: "message/R4LDF3AKW6LNH1",
         adminName: "HriDoy"
     };
 
@@ -97,15 +90,15 @@
         { dmd: "505 Diamonds", price: "৳ 365" },
         { dmd: "1080 Diamonds", price: "৳ 760" },
         { dmd: "Weekly Member", price: "৳ 180" },
-        { dmd: "Monthly Member", price: "৳ 830" }
-        { dmd: "Level Up pass ", price: "৳ 440" }
+        { dmd: "Monthly Member", price: "৳ 830" },
+        { dmd: "Level Up pass", price: "৳ 440" }
+    ];
 
-    // অ্যাপ সেটআপ ফাংশন
     function setupApp() {
-        document.getElementById('shop-name').innerText = adminSettings.name;HriDoy
-        document.getElementById('footer-admin').innerText = adminSettings.adminName;HriDoy
-        document.getElementById('moving-notice').innerText = adminSettings.notice + adminSettings.phone;01874320716
-        document.getElementById('wa-link').href = "https://t.me/free_maney1" + adminSettings.whatsapp;01828809969
+        document.getElementById('shop-name').innerText = adminSettings.name;
+        document.getElementById('footer-admin').innerText = adminSettings.adminName;
+        document.getElementById('moving-notice').innerText = adminSettings.notice + " " + adminSettings.phone;
+        document.getElementById('wa-link').href = "https://wa.me/" + adminSettings.whatsapp;
 
         const container = document.getElementById('pack-container');
         diamondPacks.forEach(p => {
@@ -120,23 +113,19 @@
         });
     }
 
-    // লগইন হ্যান্ডেল করা
     function handleLogin() {
-        alert("গুগল লগইন সফল হয়েছে!");
+        alert("গুগল লগইন সফল হয়েছে!");
         document.getElementById('login-screen').style.display = 'none';
         document.getElementById('main-app').style.display = 'block';
         setupApp();
     }
 
-    // অর্ডার হ্যান্ডেল করা
     function makeOrder(packName) {
         const uid = document.getElementById('uid-input').value;
         if(uid.length < 5) {
-            alert("!🌿কেউ ভুলে মোবাইল রিচার্জ দিয়ে দিলে আমি দায়ী না 🌿 
-                      🌿আর নিজ দায়িত্বে সঠিক uid দিবেন");
+            alert("সতর্কতা! সঠিক UID দিন, নাহলে ডায়মন্ড ভুল জায়গায় যাবে!");
         } else {
-            alert("অর্ডার রিকোয়েস্ট গৃহীত হয়েছে!\nপ্যাকেজ: " + packName + "\nID: " + uid);
-            // হোয়াটসঅ্যাপে মেসেজ পাঠানো
+            alert("অর্ডার রিকোয়েস্ট গৃহীত হয়েছে!\nপ্যাকেজ: " + packName + "\nID: " + uid);
             const msg = `Hello Admin, I want to buy ${packName} for UID: ${uid}`;
             window.location.href = `https://wa.me/${adminSettings.whatsapp}?text=${encodeURIComponent(msg)}`;
         }
@@ -145,4 +134,3 @@
 
 </body>
 </html>
-
